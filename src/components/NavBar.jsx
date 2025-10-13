@@ -162,13 +162,13 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-20 h-14 lg:h-16 xl:h-20 backdrop-blur-md text-white">
-      <nav className="mx-auto flex items-center justify-between h-full px-4 ">
+      <nav className="relative mx-auto flex items-center justify-between h-full px-4 ">
         {/* Left Section */}
         <div className="navbar flex items-center gap-1">
           <MdOutlinePlumbing className="text-xl" />
           <Link
             to="/"
-            className="text-xs md:text-[2.1vw] lg:text-lg font-bold uppercase md:tracking-widest"
+            className="text-xs md:text-[2.1vw] lg:text-lg xl:text-xl font-bold uppercase md:tracking-widest"
           >
             Sanitary Wares
           </Link>
@@ -177,7 +177,7 @@ export default function Navbar() {
         {/* Center Section: Search Bar */}
         <div
           ref={containerRef}
-          className="midnav left-1/2 xl:left-1/4 transform -translate-x-1/2 w-64 hidden lg:block "
+          className="midnav absolute lg:left-[39vw] xl:left-[40vw] transform -translate-x-1/2 w-80 xl:w-[30vw] hidden lg:block "
         >
           <div className="relative w-full flex gap-2">
             <FiSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
@@ -214,50 +214,50 @@ export default function Navbar() {
         </div>
 
         {/* Right Section */}
-        <ul className="flex items-center text-lg lg:text-2xl xl:text-lg xl:font-bold gap-4 md:gap-6 xl:uppercase xl:tracking-widest">
+        <ul className="flex items-center text-lg lg:text-xl xl:text-xl md:font-bold gap-4 md:gap-6 md:uppercase md:tracking-widest">
           <NavLink to="/products">
-            <AiOutlineInbox className="xl:hidden endnav" />
-            <span className="hidden xl:block endnav">Products</span>
+            <AiOutlineInbox className="md:hidden endnav" />
+            <span className="hidden md:block endnav">Products</span>
           </NavLink>
           <NavLink to="/cart">
-            <FaOpencart className="xl:hidden endnav" />
-            <span className="hidden xl:block endnav">cart</span>
+            <FaOpencart className="md:hidden endnav" />
+            <span className="hidden md:block endnav">cart</span>
           </NavLink>
-          <NavLink to="/wishlist">
+          {/* <NavLink to="/wishlist">
             <FaHeart className="xl:hidden endnav" />
             <span className="hidden xl:block endnav">wishlist</span>
-          </NavLink>
+          </NavLink> */}
           {auth.isLoggedIn ? (
             <>
               {auth.role === "admin" && (
                 <NavLink to="/dashboard/admin">
-                  <FaUserGear className="xl:hidden endnav" />
-                  <span className="hidden xl:block endnav">admin</span>
+                  <FaUserGear className="md:hidden endnav" />
+                  <span className="hidden md:block endnav">admin</span>
                 </NavLink>
               )}
               {auth.role === "user" && (
                 <NavLink to="/dashboard/user">
-                  <FaUserCircle className="xl:hidden endnav" />
-                  <span className="hidden xl:block endnav">profile</span>
+                  <FaUserCircle className="md:hidden endnav" />
+                  <span className="hidden md:block endnav">profile</span>
                 </NavLink>
               )}
               <button
                 onClick={handleLogout}
-                className="bg-none border-none cursor-pointer xl:uppercase"
+                className="bg-none border-none cursor-pointer md:uppercase"
               >
-                <AiOutlineLogout className="xl:hidden endnav" />
-                <span className="hidden xl:block endnav">logout</span>
+                <AiOutlineLogout className="md:hidden endnav" />
+                <span className="hidden md:block endnav">logout</span>
               </button>
             </>
           ) : (
             <>
-              <NavLink to="/auth/login" className="hover:underline">
-                <AiOutlineLogin className="xl:hidden endnav" />
-                <span className="hidden xl:block endnav">login</span>
+              <NavLink to="/auth/login" className="">
+                <AiOutlineLogin className="md:hidden endnav" />
+                <span className="hidden md:block endnav">login</span>
               </NavLink>
-              <NavLink to="/auth/signup" className="hover:underline">
-                <BsPersonVcardFill className="xl:hidden endnav" />
-                <span className="hidden xl:block endnav">signup</span>
+              <NavLink to="/auth/signup" className="">
+                <BsPersonVcardFill className="md:hidden endnav" />
+                <span className="hidden md:block endnav">signup</span>
               </NavLink>
             </>
           )}

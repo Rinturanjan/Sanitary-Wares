@@ -9,8 +9,8 @@ import {
   addToCart as addToCartService,
   getCart,
 } from "../services/cartService";
-
 import { FaRegCircleXmark } from "react-icons/fa6";
+import Loader from "../components/Loader";
 
 export default function Wishlist() {
   const [wish, setWish] = useRecoilState(wishlistAtom);
@@ -20,6 +20,7 @@ export default function Wishlist() {
 
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredItems, setFilteredItems] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!auth.isLoggedIn) {
@@ -29,13 +30,14 @@ export default function Wishlist() {
 
     (async () => {
       try {
+        setLoading(true);
         const serverWish = await getWishlist();
 
         setWish({
           items: (serverWish.products || []).map((productVariant) => ({
             _id: productVariant._id,
             name: productVariant.name || "Unnamed Product",
-            imageUrl: productVariant.imageUrl || "/fallback.png", // simple full URL
+            imageUrl: productVariant.imageUrl || "/fallback.png",
             price: productVariant.price || 0,
             size: productVariant.size || null,
           })),
@@ -43,12 +45,15 @@ export default function Wishlist() {
         });
       } catch (err) {
         console.error("Failed to fetch wishlist:", err);
+      } finally {
+        setLoading(false);
       }
     })();
   }, [auth.isLoggedIn, nav, setWish]);
 
   const removeItem = async (itemId) => {
     try {
+      setLoading(true); 
       await deleteWishlist(itemId);
       const newItems = wish.items.filter((i) => i._id !== itemId);
       const newTotal = newItems.reduce((sum, item) => sum + item.price, 0);
@@ -58,11 +63,14 @@ export default function Wishlist() {
       });
     } catch (err) {
       console.error("Failed to remove item:", err);
+    } finally {
+      setLoading(false);
     }
   };
 
   const moveToBag = async (item) => {
     try {
+      setLoading(true); 
       await addToCartService(item._id, 1);
       const updatedCart = await getCart();
       setCart({
@@ -80,14 +88,16 @@ export default function Wishlist() {
       });
     } catch (err) {
       console.error("Failed to move item to bag:", err);
+    } finally {
+      setLoading(false);
     }
   };
+
+  if (loading) return <Loader />;
 
   return (
     <section>
       <h1 className="mb-4 text-2xl font-bold">Wishlist</h1>
-
-      <div className="mb-4 relative w-64"></div>
 
       {(wish.items || []).length === 0 ? (
         <p>
@@ -108,7 +118,7 @@ export default function Wishlist() {
                   <img
                     src={variant.imageUrl || "/fallback.png"}
                     alt={variant.name}
-                    className="h-[30vh] w-full md:h-[50vh] lg:h-[70vh] lg:w-[32vw] xl:h-[50vh] xl:w-[25vw] "
+                    className="h-[30vh] w-full md:h-[50vh] lg:h-[70vh] lg:w-[32vw] xl:h-[50vh] xl:w-[25vw]"
                   />
                 )}
                 <button
@@ -119,14 +129,11 @@ export default function Wishlist() {
                 </button>
               </div>
 
-              <div className="flex flex-col gap-1 ml-3 mb-4 mt-5 ">
-                {/* name */}
+              <div className="flex flex-col gap-1 ml-3 mb-4 mt-5">
                 <p className="text-sm font-medium">{variant.name}</p>
                 <p className="text-xs font-semibold text-gray-300 ml-1">
                   Size: {variant.size || "-"}
                 </p>
-
-                {/* price */}
                 <p className="text-xs font-semibold text-gray-300 ml-1">
                   ₹{variant.price}
                 </p>

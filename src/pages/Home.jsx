@@ -4,6 +4,8 @@ import girl4 from "../assets/image/girl4.jpeg";
 import { HiOutlineChevronDown } from "react-icons/hi2";
 import SplitText from "../components/SplitText.jsx";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import Loader from "../components/Loader";
 
 import pvcPipe from "../assets/image/pvcPipe.avif";
 import cpvcPipe from "../assets/image/cpvcPipe.png";
@@ -42,6 +44,7 @@ import SearchBar from "../components/SearchBar.jsx";
 import { FaToilet, FaFaucet, FaBath, FaLock, FaTools } from "react-icons/fa";
 
 export default function Home() {
+  const [loading, setLoading] = useState(true);
   const splittedText = SplitText("ABOUT US");
   const nav = useNavigate();
 
@@ -136,6 +139,16 @@ export default function Home() {
     });
   };
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1000); // simulate 1 second loading
+    return () => clearTimeout(timer);
+  }, []);
+
+    if (loading) return <Loader />; // 👈 Step 3: show Loader until done
+
+
   return (
     <>
       <section className="space-y-6">
@@ -196,7 +209,7 @@ export default function Home() {
         <div className=""></div>
 
         {/* page2 */}
-        <div className="md:bg-gray-600 md:pt-5 md:pb-12 md:px-12 rounded-2xl">
+        <div className="md:bg-gray-600 md:pt-5 md:pb-12 md:px-12 xl:w-[90vw] rounded-2xl">
           <h2 className="mb-3 text-lg font-semibold uppercase tracking-widest">
             Categories
           </h2>
@@ -245,7 +258,7 @@ export default function Home() {
 
         {/* page3 */}
         <div className="flex flex-col gap-3">
-          <div className="flex justify-center ml-3 mt-7 gap-2 bg-gradient-to-t from-yellow-300/65 to-white/0 h-24">
+          <div className="flex justify-center ml- mt-7 gap-2 bg-gradient-to-t from-yellow-300/65 to-white/0 h-24">
             <h1 className=" text-4xl uppercase font-semibold tracking-widest flex items-center text-yellow-500">
               top brands
             </h1>

@@ -11,7 +11,7 @@ export default function MainLayout() {
   return (
     <div className="flex flex-col min-h-screen bg-transparent text-white relative overflow-hidden">
       <CustomCursor />
-      <main className="flex-1 mx-auto max-w-6xl pt-16 xl:pt-20 relative z-10">
+      <main className="flex-1 mx-auto max-w-7xl pt-16 xl:pt-20 relative z-10">
         {/* {showBG && <BG />} */}
         <BG />
         <Outlet />

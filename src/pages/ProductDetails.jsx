@@ -128,7 +128,7 @@ export default function ProductDetails() {
             <button
               onClick={handleAddToCart}
               disabled={!isVariantAvailable}
-              className={`rounded-lg border px-4 py-2 flex items-center gap-1 ${
+              className={`rounded-lg border px-4 py-2 flex items-center gap-1 cursor-pointer transform transition-all duration-75 ease-in-out active:scale-95 ${
                 isVariantAvailable
                   ? "hover:bg-gray-100 hover:text-black"
                   : "opacity-50 cursor-not-allowed"

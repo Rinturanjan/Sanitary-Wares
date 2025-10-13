@@ -1,8 +1,20 @@
 import { useRecoilValue } from "recoil";
 import { authAtom } from "../../../recoil/authAtom";
+import { useState, useEffect } from "react";
+import Loader from "../../../components/Loader.jsx";
 
 export default function UserDashboard() {
   const { user } = useRecoilValue(authAtom);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) return <Loader />;
 
   return (
     <div className=" border h-screen md:p-10 md:pl-20 flex flex-col backdrop-blur-3xl text-xs md:text-lg p-10 gap-2">

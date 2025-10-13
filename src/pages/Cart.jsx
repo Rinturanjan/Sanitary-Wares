@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRecoilState, useRecoilValue } from "recoil";
 import { cartAtom } from "../recoil/cartAtom.js";
 import { authAtom } from "../recoil/authAtom.js";
@@ -8,11 +8,14 @@ import {
   updateCartItem,
   removeCartItem,
 } from "../services/cartService.js";
+import Loader from "../components/Loader";
 
 export default function Cart() {
   const [cart, setCart] = useRecoilState(cartAtom);
   const auth = useRecoilValue(authAtom);
   const nav = useNavigate();
+
+  const [loading, setLoading] = useState(true);
 
   // Fetch cart on mount
   useEffect(() => {
@@ -22,6 +25,7 @@ export default function Cart() {
     }
     (async () => {
       try {
+        setLoading(true);
         const serverCart = await getCart();
         setCart({
           items: serverCart.items,
@@ -30,6 +34,8 @@ export default function Cart() {
         });
       } catch (err) {
         console.error("Failed to fetch cart:", err);
+      } finally {
+        setLoading(false);
       }
     })();
   }, [auth.isLoggedIn, nav, setCart]);
@@ -64,14 +70,17 @@ export default function Cart() {
 
   // Update quantity locally and backend
   const updateQty = async (cartItemId, delta) => {
+    setLoading(true); // show loader
     const item = cart.items.find((i) => i._id === cartItemId);
-    if (!item) return;
+    if (!item) {
+      setLoading(false);
+      return;
+    }
 
     const newQty = item.quantity + delta;
 
     try {
       if (newQty <= 0) {
-        // Remove the item if newQty is 0 or less
         await removeCartItem(item.productId);
 
         const updatedItems = cart.items.filter((i) => i._id !== cartItemId);
@@ -81,22 +90,12 @@ export default function Cart() {
           0
         );
 
-        setCart({
-          ...cart,
-          items: updatedItems,
-          totalQuantity,
-          totalPrice,
-        });
+        setCart({ ...cart, items: updatedItems, totalQuantity, totalPrice });
         localStorage.setItem(
           "cart",
-          JSON.stringify({
-            items: updatedItems,
-            totalQuantity,
-            totalPrice,
-          })
+          JSON.stringify({ items: updatedItems, totalQuantity, totalPrice })
         );
       } else {
-        // Update the quantity normally
         await updateCartItem(item.productId, newQty);
 
         const items = cart.items.map((i) =>
@@ -105,22 +104,20 @@ export default function Cart() {
         const totalQuantity = items.reduce((a, i) => a + i.quantity, 0);
         const totalPrice = items.reduce((a, i) => a + i.price * i.quantity, 0);
 
-        setCart({
-          ...cart,
-          items,
-          totalQuantity,
-          totalPrice,
-        });
-        // localStorage.setItem("cart", JSON.stringify({
-        //   items,
-        //   totalQuantity,
-        //   totalPrice,
-        // }));
+        setCart({ ...cart, items, totalQuantity, totalPrice });
+        localStorage.setItem(
+          "cart",
+          JSON.stringify({ items, totalQuantity, totalPrice })
+        );
       }
     } catch (err) {
       console.error("Failed to update or remove item:", err);
+    } finally {
+      setLoading(false); // hide loader after operation
     }
   };
+
+  if (loading) return <Loader />;
 
   return (
     <section className="tracking-widest font-bold text-sm flex flex-col gap-5">
@@ -128,9 +125,7 @@ export default function Cart() {
         <span className="uppercase text-gray-300">
           {cart.totalQuantity} items selected
         </span>
-        <span className="text-red-600 font-semibold">
-          (₹{cart.totalPrice})
-        </span>
+        <span className="text-red-600 font-semibold">(₹{cart.totalPrice})</span>
       </div>
       {/* <h1 className="mb-4 text-2xl font-bold">Your Bag</h1> */}
       {cart.items.length === 0 ? (
@@ -156,7 +151,6 @@ export default function Cart() {
                 />
 
                 <div className="w-full md:flex md:flex-col md:gap-3.5">
-
                   {/* comapnyName, productName, description */}
                   <div className="flex flex-col gap-1 md:gap-1.5">
                     {i.company?.name && (
@@ -168,7 +162,9 @@ export default function Cart() {
                       {i.name}
                     </span>
                     {i.description && (
-                      <p className="text-[8px] text-gray-300 font-semibold">{i.description}</p>
+                      <p className="text-[8px] text-gray-300 font-semibold">
+                        {i.description}
+                      </p>
                     )}
                   </div>
 
@@ -181,7 +177,7 @@ export default function Cart() {
                     <div className="flex gap-1">
                       <button
                         onClick={() => updateQty(i._id, -1)}
-                        className="rounded border px-2 text-xs"
+                        className="rounded border px-2 text-xs cursor-pointer transform transition-all duration-75 ease-in-out active:scale-95"
                       >
                         -
                       </button>
@@ -189,7 +185,7 @@ export default function Cart() {
                       <span className="text-xs">{i.quantity}</span>
                       <button
                         onClick={() => updateQty(i._id, 1)}
-                        className="rounded border px-2 text-xs"
+                        className="rounded border px-2 text-xs cursor-pointer transform transition-all duration-75 ease-in-out active:scale-95"
                       >
                         +
                       </button>
@@ -197,7 +193,9 @@ export default function Cart() {
                   </div>
 
                   {/* price */}
-                  <span className="text-xs">₹ {Number(i.price) * Number(i.quantity)}</span>
+                  <span className="text-xs">
+                    ₹ {Number(i.price) * Number(i.quantity)}
+                  </span>
                 </div>
               </li>
             ))}

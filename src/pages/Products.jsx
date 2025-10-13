@@ -17,6 +17,9 @@ import {
   getWishlist,
 } from "../services/wishlistService.js";
 
+import { Alert } from "antd";
+import Marquee from "react-fast-marquee";
+
 export default function Products() {
   const [state, setState] = useRecoilState(productAtom);
   const setCart = useSetRecoilState(cartAtom);
@@ -81,14 +84,18 @@ export default function Products() {
   return (
     <section>
       {/* banner */}
-      <div className="border w-full flex flex-col justify-center items-center">
-        <span>Banner</span>
-        <h1 className="uppercase md:text-lg">litu sanitary house</h1>
-        <span>Banner</span>
-      </div>
+      <Alert
+        banner
+        message={
+          <Marquee pauseOnHover gradient={false}>
+            Address: INDIA, UP, NOIDA, SECTOR-31, Nithari, mandir-masjid road, Opposite Government School 🛠️ LITU SANITARY HOUSE 🛠️ Contact: +91-9650619736, +91-9319875905 🛠️ LITU SANITARY HOUSE 🛠️
+          </Marquee>
+        }
+      />
 
-      <h1 className="mb-4 text-xs md:text-lg font-semibold uppercase tracking-widest ml-1">
-        smart sanitary picks {categoryName && `- ${categoryName}`} {companyName && ` - ${companyName}`}
+      <h1 className="mb-4 text-xs md:text-lg font-semibold uppercase tracking-widest ml-1 mt-10">
+        smart sanitary picks {categoryName && `- ${categoryName}`}{" "}
+        {companyName && ` - ${companyName}`}
       </h1>
       <div className="grid grid-cols-2 gap-y-4 xl:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {state.products.length === 0 ? (
