@@ -204,7 +204,9 @@ export default function Navbar() {
                 <li
                   key={product._id}
                   onClick={() => handleSelectProduct(product.name)}
-                  className={`cursor-pointer px-4 py-2 backdrop-blur-lg hover:bg-gray-300 hover:text-black ${index === activeIndex ? "bg-gray-400 text-black" : ""}`}
+                  className={`cursor-pointer px-4 py-2 backdrop-blur-lg hover:bg-gray-300 hover:text-black ${
+                    index === activeIndex ? "bg-gray-400 text-black" : ""
+                  }`}
                 >
                   {product.name}
                 </li>
@@ -214,12 +216,30 @@ export default function Navbar() {
         </div>
 
         {/* Right Section */}
-        <ul className="flex items-center text-lg lg:text-xl xl:text-xl md:font-bold gap-4 md:gap-6 md:uppercase md:tracking-widest">
-          <NavLink to="/products">
+        <ul className="flex items-center text-lg lg:text-xl xl:text-xl md:font-bold gap-4 md:gap-2 md:uppercase md:tracking-widest">
+          <NavLink
+            to="/products"
+            className={({ isActive }) =>
+              `px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                isActive
+                  ? "text-rose-600 border-transparent"
+                  : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+              }`
+            }
+          >
             <AiOutlineInbox className="md:hidden endnav" />
             <span className="hidden md:block endnav">Products</span>
           </NavLink>
-          <NavLink to="/cart">
+          <NavLink
+            to="/cart"
+            className={({ isActive }) =>
+              `px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                isActive
+                  ? "text-rose-600 border-transparent"
+                  : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+              }`
+            }
+          >
             <FaOpencart className="md:hidden endnav" />
             <span className="hidden md:block endnav">cart</span>
           </NavLink>
@@ -230,20 +250,42 @@ export default function Navbar() {
           {auth.isLoggedIn ? (
             <>
               {auth.role === "admin" && (
-                <NavLink to="/dashboard/admin">
+                <NavLink
+                  to="/dashboard/admin"
+                  className={({ isActive }) =>
+                    `px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                      isActive
+                        ? "text-rose-600 border-transparent"
+                        : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+                    }`
+                  }
+                >
                   <FaUserGear className="md:hidden endnav" />
                   <span className="hidden md:block endnav">admin</span>
                 </NavLink>
               )}
               {auth.role === "user" && (
-                <NavLink to="/dashboard/user">
+                <NavLink
+                  to="/dashboard/user"
+                  className={({ isActive }) =>
+                    `px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                      isActive
+                        ? "text-rose-600 border-transparent"
+                        : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+                    }`
+                  }
+                >
                   <FaUserCircle className="md:hidden endnav" />
                   <span className="hidden md:block endnav">profile</span>
                 </NavLink>
               )}
               <button
                 onClick={handleLogout}
-                className="bg-none border-none cursor-pointer md:uppercase"
+                className={`px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                  location.pathname === "/auth/login"
+                    ? "text-rose-600 border-transparent"
+                    : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+                }`}
               >
                 <AiOutlineLogout className="md:hidden endnav" />
                 <span className="hidden md:block endnav">logout</span>
@@ -251,11 +293,29 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <NavLink to="/auth/login" className="">
+              <NavLink
+                to="/auth/login"
+                className={({ isActive }) =>
+                  `px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                    isActive
+                      ? "text-rose-600 border-transparent"
+                      : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+                  }`
+                }
+              >
                 <AiOutlineLogin className="md:hidden endnav" />
                 <span className="hidden md:block endnav">login</span>
               </NavLink>
-              <NavLink to="/auth/signup" className="">
+              <NavLink
+                to="/auth/signup"
+                className={({ isActive }) =>
+                  `px-3 py-2 uppercase tracking-widest transition duration-300 border-b-2 ${
+                    isActive
+                      ? "text-rose-600 border-transparent"
+                      : "text-white border-transparent hover:text-rose-600 hover:border-rose-600"
+                  }`
+                }
+              >
                 <BsPersonVcardFill className="md:hidden endnav" />
                 <span className="hidden md:block endnav">signup</span>
               </NavLink>

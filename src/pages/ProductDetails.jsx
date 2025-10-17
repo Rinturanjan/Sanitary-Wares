@@ -6,6 +6,7 @@ import { useSetRecoilState } from "recoil";
 import { cartAtom } from "../recoil/cartAtom";
 import { addToCart as addToCartService } from "../services/cartService";
 import { HiMiniShoppingBag } from "react-icons/hi2";
+import { toast } from "react-toastify";
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -58,7 +59,7 @@ export default function ProductDetails() {
 
   const handleAddToCart = async () => {
     if (!isVariantAvailable) {
-      alert("Please select a size");
+      toast.error("Please select a size", { autoClose: 2000 });
       return;
     }
 
@@ -69,6 +70,7 @@ export default function ProductDetails() {
       totalQuantity: s.totalQuantity + 1,
       totalPrice: s.totalPrice + price,
     }));
+    toast.success("Item Successfully Added to Cart✅", { autoClose: 2000 });
 
     // Send to backend
     await addToCartService(selectedVariant._id, 1);
@@ -124,13 +126,13 @@ export default function ProductDetails() {
             </select>
           )}
 
-          <div className=" flex items-center gap-4 bg-rose-600 rounded-lg">
+          <div className=" flex items-center gap-4 bg-rose-600 rounded-lg transform transition-all duration-75 ease-in-out active:scale-95">
             <button
               onClick={handleAddToCart}
               disabled={!isVariantAvailable}
-              className={`rounded-lg border px-4 py-2 flex items-center gap-1 cursor-pointer transform transition-all duration-75 ease-in-out active:scale-95 ${
+              className={`rounded-lg border px-4 py-2 flex items-center gap-1 cursor-pointer  ${
                 isVariantAvailable
-                  ? "hover:bg-gray-100 hover:text-black"
+                  ? "active:bg-gray-100 active:text-black"
                   : "opacity-50 cursor-not-allowed"
               }`}
             >
